@@ -10,7 +10,6 @@
         padding: 0;
         box-sizing: border-box;
       }
-
       body {
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -20,7 +19,6 @@
         align-items: center;
         padding: 20px;
       }
-
       .container {
         background: white;
         border-radius: 20px;
@@ -30,7 +28,6 @@
         max-width: 500px;
         width: 100%;
       }
-
       .profile-photo {
         width: 150px;
         height: 150px;
@@ -41,16 +38,14 @@
         border: 5px solid #667eea;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
       }
-
       h1 {
         color: #333;
-        margin-bottom: 15px;
+        margin-bottom: 10px;
         font-size: 2.5em;
       }
-
       .subtitle {
         color: #666;
-        margin-bottom: 40px;
+        margin-bottom: 20px;
         font-size: 1.1em;
       }
 
@@ -70,11 +65,11 @@
         text-decoration: none;
         font-size: 1.2em;
         font-weight: 600;
+        color: white;
         transition: all 0.3s ease;
         position: relative;
         overflow: hidden;
       }
-
       .social-btn::before {
         content: "";
         position: absolute;
@@ -82,57 +77,75 @@
         left: -100%;
         width: 100%;
         height: 100%;
-        background: rgba(255, 255, 255, 0.2);
-        transition: left 0.3s ease;
+        background: rgba(255, 255, 255, 0.25);
+        transition: left 0.5s ease;
       }
-
       .social-btn:hover::before {
         left: 100%;
       }
-
       .social-btn:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
       }
 
       .facebook {
         background: #1877f2;
-        color: white;
       }
-
       .youtube {
         background: #ff0000;
-        color: white;
+      }
+
+      /* Colorful TikTok gradient – the official vibrant look */
+      .tiktok {
+        background: linear-gradient(
+          135deg,
+          #ff0050 0%,
+          #000000 50%,
+          #00f2ea 100%
+        );
+        background-size: 300% 300%;
+        animation: gradientShift 8s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
       }
 
       .icon {
         width: 30px;
         height: 30px;
       }
-
-      /* Facebook Icon */
       .facebook-icon {
         background: white;
         border-radius: 50%;
         padding: 5px;
       }
-
-      /* YouTube Icon */
       .youtube-icon {
         background: white;
         border-radius: 5px;
         padding: 5px;
+      }
+      .tiktok-icon {
+        background: white;
+        border-radius: 8px;
+        padding: 4px;
       }
 
       @media (max-width: 600px) {
         .container {
           padding: 30px;
         }
-
         h1 {
           font-size: 2em;
         }
-
         .social-btn {
           font-size: 1em;
           padding: 15px 25px;
@@ -143,7 +156,7 @@
   <body>
     <div class="container">
       <img
-        src="./assets/imgs/profile.png"
+        src="assets/imgs/profile.png"
         alt="Profile Photo"
         class="profile-photo"
       />
@@ -171,6 +184,30 @@
         </a>
 
         <a
+          href="https://www.tiktok.com/@pandita_official1"
+          target="_blank"
+          class="social-btn tiktok"
+        >
+          <svg
+            class="icon tiktok-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M19.59 6.69a5.8 5.8 0 0 1-1.8-4.69H14.26v11.39c0 1.9-1.55 3.44-3.47 3.44s-3.47-1.54-3.47-3.44 1.55-3.44 3.47-3.44c.33 0 .65.05.95.13V6.42a7.9 7.9 0 0 0-.95-.07c-4.39 0-7.95 3.56-7.95 7.95s3.56 7.95 7.95 7.95 7.95-3.56 7.95-7.95V9.92a9.8 9.8 0 0 0 5.74 1.95V8.42a6.6 6.6 0 0 1-2.69-1.73z"
+              fill="#FF0050"
+            />
+            <path
+              d="M19.59 6.69a5.8 5.8 0 0 1-1.8-4.69H14.26v11.39c0 1.9-1.55 3.44-3.47 3.44v0"
+              stroke="#00F2EA"
+              stroke-width="1.5"
+            />
+          </svg>
+          <span>TikTok Profile</span>
+        </a>
+
+        <a
           href="https://www.youtube.com/@BwePandita"
           target="_blank"
           class="social-btn youtube"
@@ -182,7 +219,7 @@
             xmlns="http://www.w3.org/2000/svg"
           >
             <path
-              d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93 .502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
             />
           </svg>
           <span>YouTube Channel</span>
